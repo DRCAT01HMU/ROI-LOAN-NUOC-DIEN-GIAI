@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sổ Tay Rối Loạn Nước và Điện Giải</title>
+    <style>
+        /* --- Google Fonts --- */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        /* --- CSS Variables for easy theme management --- */
+        :root {
+            --primary-color: #005A9C;
+            --secondary-color: #007BFF;
+            --accent-color: #FFA600;
+            --background-color: #f8f9fa;
+            --text-color: #343a40;
+            --light-gray-color: #e9ecef;
+            --white-color: #ffffff;
+            --border-radius: 12px;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- General Body Styling & Smooth Scrolling --- */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+        
+        /* --- Watermark Styling --- */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 12vw;
+            color: rgba(0, 90, 156, 0.07);
+            font-weight: 700;
+            z-index: 3; /* CHANGED: Increased z-index to appear on top */
+            pointer-events: none;
+            user-select: none;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* --- Header Styling --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white-color);
+            padding: 4rem 1rem;
+            text-align: center;
+            border-bottom-left-radius: var(--border-radius);
+            border-bottom-right-radius: var(--border-radius);
+            position: relative;
+            overflow: hidden;
+            z-index: 2; /* Ensure header content is below nav */
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: moveBackground 30s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(20px, 20px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        header p {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            opacity: 0.9;
+            margin-top: 1rem;
+            animation: fadeInUp 1s ease-out 0.3s;
+            animation-fill-mode: backwards;
+        }
+
+        /* --- Navigation Bar --- */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 0.75rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--accent-color);
+            transition: all 0.3s ease-out;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--secondary-color);
+        }
+        
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* --- Main Content Area --- */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1rem;
+            position: relative; /* Needed for z-index context */
+            z-index: 2; /* Tables are inside main, so main is below watermark */
+        }
+
+        section {
+            padding-top: 4rem; /* Offset for sticky nav */
+            margin-top: -4rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+        }
+
+        /* --- Table Styling --- */
+        .table-container {
+            overflow-x: auto;
+            background-color: var(--white-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .table-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        th, td {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid var(--light-gray-color);
+            vertical-align: top;
+        }
+
+        thead th {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+        
+        thead th:first-child {
+            border-top-left-radius: 8px;
+        }
+        thead th:last-child {
+            border-top-right-radius: 8px;
+        }
+        
+        tbody tr:last-child td:first-child {
+            border-bottom-left-radius: 8px;
+        }
+        tbody tr:last-child td:last-child {
+            border-bottom-right-radius: 8px;
+        }
+        
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: background-color 0.3s ease;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--background-color);
+        }
+
+        tbody tr:hover {
+            background-color: #dbeaff;
+        }
+
+        td ul, td ol {
+            padding-left: 20px;
+            margin: 0;
+        }
+        td ul li, td ol li {
+            margin-bottom: 0.5rem;
+        }
+        td ul li:last-child, td ol li:last-child {
+            margin-bottom: 0;
+        }
+
+        strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* --- Footer Styling --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            background-color: var(--text-color);
+            color: var(--white-color);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- Scroll to Top Button --- */
+        #scrollTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background-color: var(--accent-color);
+            color: var(--white-color);
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 18px;
+            width: 50px;
+            height: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        #scrollTopBtn:hover {
+            background-color: #e69500;
+            transform: translateY(-3px);
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark">TEAMDRCAT</div>
+    <header>
+        <h1>🩺 Sổ Tay Rối Loạn Nước và Điện Giải</h1>
+        <p><strong>Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các hướng dẫn Y Khoa cập nhật</strong></p>
+    </header>
+    
+    <nav id="navbar">
+        <ul class="nav-links">
+            <li><a href="#section-general" class="nav-link">Đại Cương</a></li>
+            <li><a href="#section-sodium" class="nav-link">Rối Loạn Natri</a></li>
+            <li><a href="#section-potassium" class="nav-link">Rối Loạn Kali</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="section-general">
+            <h2>I. ĐẠI CƯƠNG VỀ DỊCH VÀ ĐIỆN GIẢI</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hạng Mục</th>
+                            <th>Chi Tiết</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Phân Bố Dịch Cơ Thể</strong></td>
+                            <td>
+                                <ul>
+                                    <li><strong>Tổng lượng nước</strong>: Chiếm khoảng 60% trọng lượng cơ thể ở nam, 50% ở nữ.</li>
+                                    <li><strong>Khu vực nội bào</strong>: Chiếm 2/3 tổng lượng nước; ion chính là <strong>Kali (K⁺)</strong>.</li>
+                                    <li><strong>Khu vực ngoại bào</strong>: Chiếm 1/3 tổng lượng nước; ion chính là <strong>Natri (Na⁺)</strong>. Gồm 2 khoang:
+                                        <ul>
+                                            <li><strong>Khoang kẽ</strong>: 3/4 lượng nước ngoại bào.</li>
+                                            <li><strong>Lòng mạch</strong>: 1/4 lượng nước ngoại bào.</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Áp Lực Thẩm Thấu (ALTT)</strong></td>
+                            <td>
+                                 <ul>
+                                    <li><strong>Vai trò</strong>: Quyết định sự di chuyển của nước giữa khu vực nội và ngoại bào.</li>
+                                    <li><strong>Công thức ước lượng</strong>: ALTT (mOsm/kg) = 2 x (Na⁺ + K⁺) + Urê (mmol/L) + Glucose (mmol/L).</li>
+                                    <li><strong>Giá trị bình thường</strong>: 280-295 mOsm/kg H₂O.</li>
+                                    <li><strong>Cơ chế</strong>:
+                                        <ul>
+                                            <li><strong>ALTT huyết tương tăng</strong>: Nước di chuyển từ trong ra ngoài tế bào → mất nước nội bào.</li>
+                                            <li><strong>ALTT huyết tương giảm</strong>: Nước di chuyển từ ngoài vào trong tế bào → thừa nước nội bào (phù não).</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cân Bằng Nước & Natri</strong></td>
+                            <td>
+                                <ul>
+                                    <li><strong>Cân bằng nước</strong>: Bình thường lượng nước vào bằng lượng nước ra. Theo dõi qua bilan dịch và cân nặng hàng ngày.</li>
+                                    <li><strong>Cân bằng Natri</strong>: Nồng độ Na⁺ máu phản ánh tỷ lệ giữa natri và thể tích huyết tương, <strong>không</strong> phản ánh tổng lượng natri của cơ thể. Cần đánh giá Na⁺ máu cùng với tình trạng thể tích lâm sàng.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="section-sodium">
+            <h2>II. RỐI LOẠN NATRI MÁU</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="2">A. HẠ NATRI MÁU (HYPONATREMIA)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Định nghĩa & Phân loại</strong></td>
+                            <td>
+                                <ul>
+                                    <li><strong>Định nghĩa</strong>: Nồng độ Na⁺ máu < 135 mmol/L.</li>
+                                    <li><strong>Nặng</strong>: Na⁺ máu < 120 mmol/L.</li>
+                                    <li><strong>Cấp tính</strong>: Xảy ra trong vòng < 48 giờ.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Triệu chứng</strong></td>
+                            <td>
+                                <ul>
+                                    <li><strong>Tiêu hóa</strong>: Sợ nước, chán ăn, buồn nôn, nôn.</li>
+                                    <li><strong>Thần kinh (do phù não)</strong>: Mệt mỏi, đau đầu, lú lẫn, rối loạn ý thức, hôn mê, co giật. Triệu chứng thường xuất hiện khi hạ natri máu nặng và diễn ra nhanh.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nguyên nhân & Chẩn đoán</strong></td>
+                            <td>
+                                <strong>1. Loại trừ Hạ Natri Máu "Giả"</strong> (ALTT huyết tương bình thường/cao): Do tăng đường máu, tăng lipid, tăng protein máu.
+                                <br><br>
+                                <strong>2. Chẩn đoán Hạ Natri Máu Thực Sự</strong> (ALTT huyết tương thấp): Đánh giá dựa vào tình trạng thể tích:
+                                <ul>
+                                    <li><strong>Tăng Thể Tích (Phù)</strong>: Suy tim, xơ gan, hội chứng thận hư.</li>
+                                    <li><strong>Thể Tích Bình Thường (Euvolemic)</strong>: SIADH, suy giáp, suy thượng thận, uống quá nhiều nước.</li>
+                                    <li><strong>Giảm Thể Tích (Mất nước)</strong>:
+                                        <ul>
+                                            <li><strong>Mất qua thận (Na⁺ niệu > 20)</strong>: Lợi tiểu, suy thượng thận.</li>
+                                            <li><strong>Mất ngoài thận (Na⁺ niệu < 20)</strong>: Tiêu chảy, nôn, bỏng.</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Điều trị</strong></td>
+                            <td>
+                                <strong>Nguyên tắc tốc độ</strong>:
+                                <ul>
+                                    <li>Không tăng quá <strong>0.5 mmol/L/giờ</strong> và <strong>10 mmol/L/24 giờ</strong>.</li>
+                                    <li>Khi có triệu chứng TKTW nặng, có thể tăng <strong>1-2 mmol/L/giờ</strong> trong vài giờ đầu.</li>
+                                </ul>
+                                <strong>Điều trị theo thể tích</strong>:
+                                <ul>
+                                    <li><strong>Tăng thể tích</strong>: Hạn chế nước, lợi tiểu quai.</li>
+                                    <li><strong>Thể tích bình thường</strong>: Hạn chế nước là chính.</li>
+                                    <li><strong>Giảm thể tích</strong>: Bù dịch bằng NaCl 0.9%.</li>
+                                    <li><strong>Triệu chứng nặng</strong>: Dùng NaCl ưu trương (3%).</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Biến chứng & Theo dõi</strong></td>
+                            <td>
+                                <ul>
+                                    <li><strong>Biến chứng bệnh</strong>: Phù não, co giật.</li>
+                                    <li><strong>Biến chứng điều trị</strong>: <strong>Hội chứng hủy myelin do thẩm thấu (ODS)</strong> nếu điều chỉnh quá nhanh.</li>
+                                    <li><strong>Theo dõi</strong>: Bilan dịch, cân nặng, điện giải đồ mỗi 3-6 giờ.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <thead>
+                        <tr>
+                            <th colspan="2">B. TĂNG NATRI MÁU (HYPERNATREMIA)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Định nghĩa</strong></td>
+                            <td><ul><li>Nồng độ Na⁺ máu > 145 mmol/L.</li></ul></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Triệu chứng</strong></td>
+                            <td>
+                                <ul>
+                                    <li><strong>Thần kinh (do mất nước nội bào)</strong>: Khát, lú lẫn, yếu cơ, co giật, hôn mê.</li>
+                                    <li><strong>Dấu hiệu thể tích</strong>: Có thể giảm (da khô, nhịp tim nhanh) hoặc tăng (phù).</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nguyên nhân</strong></td>
+                            <td>Chủ yếu do mất nước tự do hoặc nhập không đủ nước.
+                                <ul>
+                                    <li><strong>Mất nước qua thận</strong>: Đái tháo nhạt, lợi niệu thẩm thấu.</li>
+                                    <li><strong>Mất nước ngoài thận</strong>: Sốt, tiêu chảy, bỏng.</li>
+                                    <li><strong>Giảm nhập nước</strong>: Rối loạn ý thức, người già giảm cảm giác khát.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Điều trị</strong></td>
+                            <td>
+                                <strong>Nguyên tắc tốc độ</strong>:
+                                <ul>
+                                    <li>Hạ không quá <strong>0.5 mmol/L/giờ</strong> và <strong>10 mmol/L/24 giờ</strong>.</li>
+                                </ul>
+                                <strong>Điều trị cụ thể</strong>:
+                                <ul>
+                                    <li><strong>Nếu tụt huyết áp</strong>: Hồi sức bằng NaCl 0.9% trước.</li>
+                                    <li><strong>Khi huyết động ổn định</strong>: Bù nước tự do bằng dịch nhược trương (Glucose 5% hoặc NaCl 0.45%).</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Biến chứng & Theo dõi</strong></td>
+                            <td>
+                                <ul>
+                                    <li><strong>Biến chứng bệnh</strong>: Co giật, xuất huyết não.</li>
+                                    <li><strong>Biến chứng điều trị</strong>: <strong>Phù não (Cerebral edema)</strong> nếu điều chỉnh quá nhanh.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="section-potassium">
+            <h2>III. RỐI LOẠN KALI MÁU</h2>
+            <div class="table-container">
+                <table>
+                     <thead>
+                        <tr>
+                            <th colspan="2">A. TĂNG KALI MÁU (HYPERKALEMIA)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Định nghĩa & ECG</strong></td>
+                            <td>
+                                <ul>
+                                    <li><strong>Định nghĩa</strong>: K⁺ máu > 5.5 mmol/L. Nặng khi > 6.5 mmol/L.</li>
+                                    <li><strong>ECG</strong>: Diễn tiến từ <strong>sóng T cao nhọn</strong> → PR kéo dài → <strong>QRS giãn rộng</strong> → sóng hình sin → rung thất/vô tâm thu.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nguyên nhân</strong></td>
+                            <td>
+                                <ul>
+                                    <li><strong>Giảm thải trừ (phổ biến nhất)</strong>: <strong>Suy thận cấp/mạn</strong>, suy thượng thận.</li>
+                                    <li><strong>Do thuốc</strong>: <strong>ACEi/ARB, Spironolactone</strong>, NSAIDs, Heparin.</li>
+                                    <li><strong>Dịch chuyển ra khỏi tế bào</strong>: <strong>Toan chuyển hóa</strong>, thiếu insulin, ly giải tế bào (tiêu cơ vân, ly giải u).</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Điều trị Cấp Cứu</strong></td>
+                            <td>
+                                <strong>3 Bước Điều Trị (Khi có thay đổi ECG):</strong>
+                                <ol>
+                                    <li><strong>Ổn định màng tim</strong>: <strong>Calcium gluconate 10%</strong> 10ml tiêm TM. Tác dụng ngay lập tức.</li>
+                                    <li><strong>Dịch chuyển K⁺ vào tế bào</strong>:
+                                        <ul>
+                                            <li><strong>Insulin + Glucose</strong> (VD: 10U Insulin + 50g Glucose).</li>
+                                            <li>Khí dung <strong>Salbutamol</strong>.</li>
+                                            <li>Natri Bicarbonate (nếu có toan máu).</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Thải K⁺ ra khỏi cơ thể</strong>:
+                                        <ul>
+                                            <li>Lợi tiểu quai (<strong>Furosemide</strong>).</li>
+                                            <li>Nhựa trao đổi ion (Kayexalate).</li>
+                                            <li><strong>Lọc máu</strong> (hiệu quả nhất).</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </td>
+                        </tr>
+                    </tbody>
+                     <thead>
+                        <tr>
+                            <th colspan="2">B. HẠ KALI MÁU (HYPOKALEMIA)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Định nghĩa & ECG</strong></td>
+                            <td>
+                                <ul>
+                                    <li><strong>Định nghĩa</strong>: K⁺ máu < 3.5 mmol/L. Nặng khi < 2.5 mmol/L.</li>
+                                    <li><strong>ECG</strong>: <strong>Sóng T dẹt</strong>, ST chênh xuống, <strong>xuất hiện sóng U</strong>, QU kéo dài, nguy cơ xoắn đỉnh.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nguyên nhân</strong></td>
+                            <td>
+                                <ul>
+                                    <li><strong>Mất kali (phổ biến nhất)</strong>:
+                                        <ul>
+                                            <li><strong>Qua tiêu hóa</strong>: <strong>Tiêu chảy</strong>, nôn mửa.</li>
+                                            <li><strong>Qua thận</strong>: Dùng lợi tiểu <strong>quai/thiazide</strong>, cường aldosterone, hạ magie máu.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Dịch chuyển vào tế bào</strong>: <strong>Kiềm chuyển hóa</strong>, dùng <strong>Insulin, Salbutamol</strong>.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Điều trị</strong></td>
+                            <td>
+                                <strong>Nguyên tắc</strong>: Bù kali và điều trị nguyên nhân. <strong>Luôn kiểm tra và bù Magie nếu có hạ Magie máu kèm theo</strong>.
+                                <br><br>
+                                <strong>Đường bù</strong>:
+                                 <ul>
+                                    <li>Ưu tiên <strong>đường uống (KCl)</strong> nếu có thể.</li>
+                                    <li><strong>Đường tĩnh mạch</strong> khi nặng, không uống được, hoặc có rối loạn nhịp.</li>
+                                </ul>
+                                <strong>Truyền tĩnh mạch</strong>:
+                                 <ul>
+                                    <li>Tốc độ không quá <strong>20 mmol/giờ</strong>.</li>
+                                    <li>Nồng độ không quá <strong>40 mmol/L</strong> ở tĩnh mạch ngoại biên.</li>
+                                    <li><strong>Tránh pha trong dung dịch Dextrose</strong>.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <button onclick="topFunction()" id="scrollTopBtn" title="Go to top">↑</button>
+
+    <footer>
+    </footer>
+
+    <script>
+        // --- Scroll to Top Button Logic ---
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+        window.onscroll = function() {
+            scrollFunction();
+        };
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+                scrollTopBtn.style.display = "block";
+            } else {
+                scrollTopBtn.style.display = "none";
+            }
+        }
+
+        function topFunction() {
+            document.body.scrollTop = 0; // For Safari
+            document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+        }
+
+        // --- Active Navigation Link Highlighting ---
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const options = {
+            root: null, // viewport
+            rootMargin: '0px',
+            threshold: 0.4 // 40% of the section must be visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href').substring(1) === entry.target.id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, options);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
+
